@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faefda">
+  <meta name="description" content="Βρες τα ζευγάρια σε ένα παιχνίδι μνήμης του Baz-Bara-Bazo.">
+  <title>Δυο-Δυο!</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="cards.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <div id="app" class="app" data-screen="home" data-menu="yard" data-board="pop">
+    <header class="topbar">
+      <a id="home-link" href="#" class="logo" aria-label="Baz-Bara-Bazo — Αρχική">
+        <img src="art/baz-bara-bazo.png" width="520" height="127" alt="Baz-Bara-Bazo">
+      </a>
+      <div class="toolbar">
+        <button id="language" class="control" type="button" aria-label="Language — English">EN</button>
+        <button id="settings-toggle" class="control" type="button" data-text="settings">Ρυθμίσεις</button>
+      </div>
+    </header>
+
+    <main id="home" class="home">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-text">
+          <h1 id="title" data-text="title" tabindex="-1">Δυο-Δυο!</h1>
+          <p data-text="lead">Γύρνα δύο κάρτες. Βρες τα ζευγάρια!</p>
+        </div>
+        <div class="hero-cards" aria-hidden="true">
+          <span class="hero-card"><span data-hero-picture>🪁</span></span>
+          <span class="hero-card"><span data-hero-picture>🪁</span></span>
+        </div>
+      </section>
+      <section class="choose" aria-labelledby="choose-title">
+        <h2 id="choose-title" data-text="choose">Πόσες κάρτες;</h2>
+        <div class="sizes" id="sizes"></div>
+        <p id="extra-note" class="note" data-text="extraNote" hidden>Οι 60 κάρτες εμφανίζονται όταν χωρούν στην οθόνη.</p>
+        <button id="sets-toggle" class="set-button control" type="button">
+          <span id="current-set-icon" aria-hidden="true"></span>
+          <span><strong data-text="chooseSet">Σετ καρτών</strong><small id="current-set-name"></small></span>
+          <span aria-hidden="true">›</span>
+        </button>
+        <p id="home-record" class="note"></p>
+      </section>
+    </main>
+
+    <main id="play" class="play" aria-labelledby="play-title" hidden>
+      <div class="play-heading">
+        <h1 id="play-title" tabindex="-1" data-text="title">Δυο-Δυο!</h1>
+        <button id="pause" class="control" type="button" data-text="pause">Παύση</button>
+      </div>
+      <dl class="scorebar">
+        <div><dt data-text="pairs">Ζευγάρια</dt><dd id="pairs">0/18</dd></div>
+        <div><dt data-text="moves">Κινήσεις</dt><dd id="moves">0</dd></div>
+        <div><dt data-text="time">Χρόνος</dt><dd id="time">00:00</dd></div>
+      </dl>
+      <div class="board-frame" id="board-frame"><div class="board" id="board"></div></div>
+      <div class="sr-only" id="status" role="status"></div>
+    </main>
+  </div>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <div class="dialog-header"><h2 id="settings-title" data-text="settings">Ρυθμίσεις</h2><button class="control close" type="button" data-close data-label="close">×</button></div>
+    <div class="settings-rows">
+      <label><span data-text="menuTheme">Αρχική οθόνη</span><select id="menu-theme">
+        <option value="yard" data-text="yard">Η αυλή</option><option value="pop" data-text="pop">Pop Art</option>
+      </select></label>
+      <label><span data-text="boardTheme">Οθόνη παρτίδας</span><select id="board-theme">
+        <option value="yard" data-text="yard">Η αυλή</option><option value="pop" data-text="pop">Pop Art</option>
+      </select></label>
+      <label><span data-text="sounds">Ηχητικά εφέ</span><input type="checkbox" id="sounds"></label>
+      <label><span data-text="music">Μουσική</span><input type="checkbox" id="music"></label>
+    </div>
+    <button class="action" type="button" data-close data-text="done">Έτοιμο</button>
+  </dialog>
+
+  <dialog id="sets" aria-labelledby="sets-title">
+    <div class="dialog-header"><h2 id="sets-title" data-text="chooseSet">Σετ καρτών</h2><button class="control close" type="button" data-close data-label="close">×</button></div>
+    <div class="set-grid" id="set-grid"></div>
+  </dialog>
+
+  <dialog id="round-dialog" aria-labelledby="round-title">
+    <div class="dialog-header"><h2 id="round-title"></h2></div>
+    <p id="round-summary"></p>
+    <p id="round-record" class="record-note"></p>
+    <button id="round-primary" class="action" type="button"></button>
+    <button id="round-home" class="control" type="button" data-text="home">Αρχική</button>
+  </dialog>
+</body>
+</html>
